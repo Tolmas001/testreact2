@@ -90,7 +90,9 @@ export const Badge = ({ children, color = "#6366f1" }) => (
 export const Input = ({ label, ...props }) => (
     <div style={{ marginBottom: 14 }}>
         {label && <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>{label}</label>}
-        <input style={{
+        <input 
+            id={props.id}
+            style={{
             width: "100%", padding: "12px 14px", border: "1.5px solid #e2e8f0",
             borderRadius: 12, fontSize: 15, outline: "none", background: "#fff",
             transition: "border-color 0.2s, box-shadow 0.2s", boxSizing: "border-box",
@@ -108,6 +110,7 @@ export const Select = ({ label, options = [], value, onChange, placeholder }) =>
     <div style={{ marginBottom: 14 }}>
         {label && <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#64748b", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.05em" }}>{label}</label>}
         <select
+            id={props.id}
             value={value ?? ""}
             onChange={e => onChange(e.target.value || null)}
             style={{

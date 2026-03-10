@@ -12,9 +12,17 @@ export const NomenclaturePicker = ({ token, priceTypeId, onClose, onAdd }) => {
 
     useEffect(() => {
         api("/nomenclature/", token)
-            .then(d => { setItems(d.result ?? d ?? []); setLoading(false); })
+            .then(d => { 
+                const list = Array.isArray(d) ? d : (Array.isArray(d?.result) ? d.result : []);
+                setItems(list); 
+                setLoading(false); 
+            })
             .catch(() => setLoading(false));
-    }, [token]);
+            
+        const handleEsc = (e) => e.key === "Escape" && onClose();
+        window.addEventListener("keydown", handleEsc);
+        return () => window.removeEventListener("keydown", handleEsc);
+    }, [token, onClose]);
 
     const filtered = items.filter(i =>
         i.name?.toLowerCase().includes(search.toLowerCase()) ||
@@ -32,6 +40,7 @@ export const NomenclaturePicker = ({ token, priceTypeId, onClose, onAdd }) => {
                     nomenclature_name: item.name,
                     quantity: q,
                     price: item.price ?? 0,
+                    unit: item.unit_id ?? item.unit ?? null,
                     price_type: priceTypeId ? Number(priceTypeId) : null
                 };
             });
@@ -76,6 +85,7 @@ export const NomenclaturePicker = ({ token, priceTypeId, onClose, onAdd }) => {
                         >✕</button>
                     </div>
                     <Input
+                        id="nomenclature-search"
                         placeholder="🔍 Поиск по названию, артикулу..."
                         value={search}
                         onChange={e => setSearch(e.target.value)}

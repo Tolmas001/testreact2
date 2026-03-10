@@ -40,10 +40,11 @@ export const OrderForm = ({ token, onLogout }) => {
             api("/payboxes/", token),   // Reverted to /payboxes/ since /meta_payboxes/ gave 404
             api("/price_types/", token),
         ]).then(([o, w, p, pt]) => {
-            setOrgs(o.result ?? o ?? []);
-            setWarehouses(w.result ?? w ?? []);
-            setPayboxes(p.result ?? p ?? []);
-            setPriceTypes(pt.result ?? pt ?? []);
+            const getArr = (d) => Array.isArray(d) ? d : (Array.isArray(d?.result) ? d.result : []);
+            setOrgs(getArr(o));
+            setWarehouses(getArr(w));
+            setPayboxes(getArr(p));
+            setPriceTypes(getArr(pt));
         }).catch(e => setLoadError("Ошибка загрузки данных: " + e.message))
           .finally(() => setLoading(false));
     }, [token]);
@@ -51,6 +52,7 @@ export const OrderForm = ({ token, onLogout }) => {
     // Auto-select first option when lists load
     useEffect(() => { if (orgs.length === 1) setOrgId(String(orgs[0].id)); }, [orgs]);
     useEffect(() => { if (warehouses.length === 1) setWarehouseId(String(warehouses[0].id)); }, [warehouses]);
+    useEffect(() => { if (payboxes.length === 1) setPayboxId(String(payboxes[0].id)); }, [payboxes]);
     useEffect(() => { if (priceTypes.length === 1) setPriceTypeId(String(priceTypes[0].id)); }, [priceTypes]);
 
     // Search client by phone
@@ -59,7 +61,7 @@ export const OrderForm = ({ token, onLogout }) => {
         setClientSearch(true); setClients([]); setClient(null);
         try {
             const data = await api(`/contragents/?phone=${encodeURIComponent(phone.trim())}`, token);
-            const list = data.result ?? data ?? [];
+            const list = Array.isArray(data) ? data : (Array.isArray(data?.result) ? data.result : []);
             setClients(list);
             if (list.length === 1) setClient(list[0]);
             if (list.length === 0) setClient({ phone: phone.trim(), name: phone.trim(), id: null, _new: true });
@@ -95,7 +97,8 @@ export const OrderForm = ({ token, onLogout }) => {
                 price: Number(g.price),
                 discount: 0,
                 sum_discounted: 0,
-                unit: g.unit ? Number(g.unit) : 116 // Default unit if not present
+                unit: g.unit ? Number(g.unit) : 116,
+                price_type: g.price_type ? Number(g.price_type) : (priceTypeId ? Number(priceTypeId) : null)
             }))
         };
         
@@ -231,6 +234,7 @@ export const OrderForm = ({ token, onLogout }) => {
                     <div style={{ display: "flex", gap: 8 }}>
                         <div style={{ flex: 1 }}>
                             <Input
+                                id="client-phone"
                                 placeholder="+998 90 000-00-00"
                                 value={phone}
                                 onChange={e => setPhone(e.target.value)}
@@ -306,6 +310,7 @@ export const OrderForm = ({ token, onLogout }) => {
                 <Card>
                     <SectionTitle icon={<IconBuilding />}>Организация</SectionTitle>
                     <Select
+                        id="organization-select"
                         options={orgs.map(o => ({ value: o.id, label: o.name }))}
                         value={orgId}
                         onChange={setOrgId}
@@ -317,6 +322,7 @@ export const OrderForm = ({ token, onLogout }) => {
                 <Card>
                     <SectionTitle icon={<IconWarehouse />}>Склад</SectionTitle>
                     <Select
+                        id="warehouse-select"
                         options={warehouses.map(w => ({ value: w.id, label: w.name }))}
                         value={warehouseId}
                         onChange={setWarehouseId}
@@ -328,6 +334,7 @@ export const OrderForm = ({ token, onLogout }) => {
                 <Card>
                     <SectionTitle icon={<IconWallet />}>Касса / Счёт</SectionTitle>
                     <Select
+                        id="paybox-select"
                         options={payboxes.map(p => ({ value: p.id, label: p.name }))}
                         value={payboxId}
                         onChange={setPayboxId}
@@ -339,6 +346,7 @@ export const OrderForm = ({ token, onLogout }) => {
                 <Card>
                     <SectionTitle icon={<IconTag />}>Тип цен</SectionTitle>
                     <Select
+                        id="price-type-select"
                         options={priceTypes.map(p => ({ value: p.id, label: p.name }))}
                         value={priceTypeId}
                         onChange={setPriceTypeId}

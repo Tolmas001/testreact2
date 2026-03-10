@@ -51,6 +51,7 @@ export const TokenScreen = ({ onAuth }) => {
                 <Card style={{ boxShadow: "0 20px 60px rgba(0,0,0,0.25)", borderRadius: 24, padding: 24 }}>
                     <SectionTitle icon={<IconKey />}>Авторизация</SectionTitle>
                     <Input
+                        id="token-input"
                         label="API Токен"
                         type="password"
                         placeholder="Введите ваш API токен..."
