@@ -20,12 +20,15 @@ export const TokenScreen = ({ onAuth }) => {
     };
 
     return (
-        <div style={{
-            minHeight: "100vh",
-            background: "linear-gradient(150deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%)",
-            display: "flex", alignItems: "center", justifyContent: "center", padding: 20
-        }}>
-            {/* Decorative circles */}
+        <div style={{ background: "#e2e8f0", minHeight: "100vh", display: "flex", justifyContent: "center" }}>
+            <div style={{
+                width: "100%", maxWidth: 480, position: "relative", overflow: "hidden",
+                minHeight: "100vh",
+                background: "linear-gradient(150deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%)",
+                display: "flex", alignItems: "center", justifyContent: "center", padding: 20,
+                boxShadow: "0 0 40px rgba(0,0,0,0.1)"
+            }}>
+                {/* Decorative circles */}
             <div style={{ position: "fixed", top: -80, right: -80, width: 280, height: 280, borderRadius: "50%", background: "rgba(255,255,255,0.06)", pointerEvents: "none" }} />
             <div style={{ position: "fixed", bottom: -60, left: -60, width: 200, height: 200, borderRadius: "50%", background: "rgba(255,255,255,0.06)", pointerEvents: "none" }} />
 
@@ -67,6 +70,7 @@ export const TokenScreen = ({ onAuth }) => {
                         Токен находится в настройках кассы TableCRM
                     </p>
                 </Card>
+            </div>
             </div>
         </div>
     );

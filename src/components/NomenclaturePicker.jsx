@@ -45,12 +45,14 @@ export const NomenclaturePicker = ({ token, priceTypeId, onClose, onAdd }) => {
     return (
         <div
             onClick={e => e.target === e.currentTarget && onClose()}
-            style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.6)", zIndex: 100, display: "flex", flexDirection: "column", justifyContent: "flex-end", backdropFilter: "blur(4px)" }}
+            style={{ position: "fixed", inset: 0, background: "rgba(15,23,42,0.6)", zIndex: 100, display: "flex", flexDirection: "column", justifyContent: "flex-end", alignItems: "center", backdropFilter: "blur(4px)" }}
         >
             <div style={{
                 background: "#f8fafc", borderRadius: "22px 22px 0 0",
+                width: "100%", maxWidth: 480,
                 maxHeight: "92vh", display: "flex", flexDirection: "column",
-                animation: "slideUp 0.3s cubic-bezier(0.32,0.72,0,1) both"
+                animation: "slideUp 0.3s cubic-bezier(0.32,0.72,0,1) both",
+                boxShadow: "0 -10px 40px rgba(0,0,0,0.2)"
             }}>
                 {/* Handle bar */}
                 <div style={{ display: "flex", justifyContent: "center", padding: "10px 0 0" }}>

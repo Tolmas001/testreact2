@@ -196,9 +196,10 @@ export const OrderForm = ({ token, onLogout }) => {
 
     // ── Main form ─────────────────────────────────────────────────────────────
     return (
-        <div style={{ minHeight: "100vh", background: "#f1f5f9", paddingBottom: 110 }}>
+        <div style={{ background: "#e2e8f0", minHeight: "100vh", display: "flex", justifyContent: "center" }}>
+            <div style={{ width: "100%", maxWidth: 480, background: "#f1f5f9", minHeight: "100vh", paddingBottom: 110, position: "relative", boxShadow: "0 0 40px rgba(0,0,0,0.1)" }}>
 
-            {/* ─── Header ─── */}
+                {/* ─── Header ─── */}
             <div style={{
                 background: "linear-gradient(135deg,#4f46e5,#7c3aed)",
                 padding: "16px 16px 20px",
@@ -469,23 +470,24 @@ export const OrderForm = ({ token, onLogout }) => {
                 </div>
             </div>
 
-            {/* ─── Nomenclature Picker Modal ─── */}
-            {showPicker && (
-                <NomenclaturePicker
-                    token={token}
-                    priceTypeId={priceTypeId}
-                    onClose={() => setShowPicker(false)}
-                    onAdd={(newGoods) => setGoods(prev => {
-                        const updated = [...prev];
-                        newGoods.forEach(ng => {
-                            const idx = updated.findIndex(g => g.nomenclature === ng.nomenclature);
-                            if (idx >= 0) updated[idx].quantity += ng.quantity;
-                            else updated.push(ng);
-                        });
-                        return updated;
-                    })}
-                />
-            )}
+                {/* ─── Nomenclature Picker Modal ─── */}
+                {showPicker && (
+                    <NomenclaturePicker
+                        token={token}
+                        priceTypeId={priceTypeId}
+                        onClose={() => setShowPicker(false)}
+                        onAdd={(newGoods) => setGoods(prev => {
+                            const updated = [...prev];
+                            newGoods.forEach(ng => {
+                                const idx = updated.findIndex(g => g.nomenclature === ng.nomenclature);
+                                if (idx >= 0) updated[idx].quantity += ng.quantity;
+                                else updated.push(ng);
+                            });
+                            return updated;
+                        })}
+                    />
+                )}
+            </div>
         </div>
     );
 };
