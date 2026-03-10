@@ -77,21 +77,36 @@ export const OrderForm = ({ token, onLogout }) => {
     const totalSum = goods.reduce((s, g) => s + g.price * g.quantity, 0);
 
     // Build API payload matching TableCRM docs_sales POST schema
-    const buildPayload = (conduct = false) => ({
-        operation: "Заказ",
-        status: conduct,
-        contragent: client?.id ?? null,
-        organization: orgId ? Number(orgId) : null,
-        warehouse: warehouseId ? Number(warehouseId) : null,
-        paybox: payboxId ? Number(payboxId) : null,
-        comment,
-        goods: goods.map(g => ({
-            nomenclature: g.nomenclature,
-            quantity: g.quantity,
-            price: g.price,
-            price_type: g.price_type ?? (priceTypeId ? Number(priceTypeId) : null),
-        })),
-    });
+    const buildPayload = (conduct = false) => {
+        const payload = {
+            priority: 0,
+            dated: Math.floor(Date.now() / 1000), // Current Unix timestamp
+            operation: "Заказ",
+            status: conduct,
+            tax_included: true,
+            tax_active: true,
+            settings: {},
+            paid_rubles: conduct ? totalSum : 0,
+            paid_lt: 0,
+            comment,
+            goods: goods.map(g => ({
+                nomenclature: Number(g.nomenclature),
+                quantity: Number(g.quantity),
+                price: Number(g.price),
+                discount: 0,
+                sum_discounted: 0,
+                unit: g.unit ? Number(g.unit) : 116 // Default unit if not present
+            }))
+        };
+        
+        // Add optional IDs only if they exist
+        if (client?.id) payload.contragent = Number(client.id);
+        if (orgId) payload.organization = Number(orgId);
+        if (warehouseId) payload.warehouse = Number(warehouseId);
+        if (payboxId) payload.paybox = Number(payboxId);
+        
+        return payload;
+    };
 
     const submit = async (conduct) => {
         if (goods.length === 0) { setError("Добавьте хотя бы один товар"); return; }
